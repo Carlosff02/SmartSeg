@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSeg - Dashboard General</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom scrollbar for main content */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="flex h-screen bg-[#F8F9FA] overflow-hidden text-slate-800">
+
+    <!-- Sidebar Lateral -->
+    <aside class="w-64 bg-[#0A0F24] text-slate-400 flex flex-col h-full shrink-0 z-10 transition-all duration-300">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 px-8 py-8 font-bold text-white text-xl tracking-wide">
+            <i data-lucide="layout-grid" class="w-6 h-6 text-indigo-500"></i>
+            SmartSeg
+        </div>
+        
+        <!-- Navegación -->
+        <nav class="flex flex-col gap-1 px-4 mt-2">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 bg-indigo-600 text-white rounded-xl shadow-lg shadow-indigo-900/20 transition-all">
+                <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+                <span class="font-medium text-sm">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl transition-colors">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+                <span class="font-medium text-sm">Campañas</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl transition-colors">
+                <i data-lucide="users" class="w-5 h-5"></i>
+                <span class="font-medium text-sm">Clientes</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl transition-colors">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+                <span class="font-medium text-sm">Reportes</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-white/5 hover:text-white rounded-xl transition-colors">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+                <span class="font-medium text-sm">Configuración</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 overflow-y-auto">
+        <div class="max-w-7xl mx-auto p-8 lg:p-10">
+            
+            <!-- Encabezado -->
+            <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-900 tracking-tight">Dashboard General</h1>
+                    <p class="text-slate-500 mt-1 text-sm">Monitoreo inteligente de campañas digitales</p>
+                <button onclick="openModal()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Nueva Campaña
+                </button>
+            </header>
+
+            <!-- Fila de Estadísticas 1 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100/50">
+                    <p class="text-xs text-slate-500 font-medium mb-2 uppercase tracking-wider">Campañas Activas</p>
+                    <p class="text-4xl font-bold text-slate-900">12</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100/50">
+                    <p class="text-xs text-slate-500 font-medium mb-2 uppercase tracking-wider">CTR Promedio</p>
+                    <p class="text-4xl font-bold text-slate-900">8.4%</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100/50">
+                    <p class="text-xs text-slate-500 font-medium mb-2 uppercase tracking-wider">Leads Generados</p>
+                    <p class="text-4xl font-bold text-slate-900">1,280</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100/50">
+                    <p class="text-xs text-slate-500 font-medium mb-2 uppercase tracking-wider">ROI</p>
+                    <p class="text-4xl font-bold text-emerald-600">3.5x</p>
+                </div>
+            </div>
+
+            <!-- Fila de Gráficos -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-16">
+                <!-- Rendimiento de Campañas -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100/50">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-lg font-bold text-slate-900">Rendimiento de Campañas</h2>
+                        <div class="p-2 bg-indigo-50 rounded-lg text-indigo-600">
+                            <i data-lucide="line-chart" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="font-medium text-slate-700">Google Ads</span>
+                                <span class="text-slate-500 font-medium">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="bg-indigo-600 h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="font-medium text-slate-700">Instagram Ads</span>
+                                <span class="text-slate-500 font-medium">70%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="bg-pink-500 h-2.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="font-medium text-slate-700">Facebook Ads</span>
+                                <span class="text-slate-500 font-medium">60%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="bg-blue-500 h-2.5 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segmentación Automática -->
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100/50">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-lg font-bold text-slate-900">Segmentación Automática</h2>
+                        <div class="p-2 bg-indigo-50 rounded-lg text-indigo-600">
+                            <i data-lucide="network" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 bg-slate-50/80 rounded-xl border border-slate-100">
+                            <div>
+                                <h3 class="font-semibold text-slate-800 text-sm">Jóvenes 18-25</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Interés en tecnología</p>
+                            </div>
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-lg text-xs font-bold">42%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-slate-50/80 rounded-xl border border-slate-100">
+                            <div>
+                                <h3 class="font-semibold text-slate-800 text-sm">Adultos 26-35</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Compras online frecuentes</p>
+                            </div>
+                            <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold">33%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-slate-50/80 rounded-xl border border-slate-100">
+                            <div>
+                                <h3 class="font-semibold text-slate-800 text-sm">Empresas PYME</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Servicios digitales</p>
+                            </div>
+                            <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-lg text-xs font-bold">25%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección: Dashboard Inteligente (Tarjetas secundarias) -->
+            <div class="mb-16">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-slate-900">Dashboard Inteligente</h2>
+                    <p class="text-slate-500 text-sm mt-1">Monitoreo automático de campañas publicitarias.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white px-6 py-8 rounded-2xl shadow-sm border-l-4 border-blue-600 relative overflow-hidden">
+                        <p class="text-xs text-slate-500 font-medium mb-2 uppercase">Campañas Activas</p>
+                        <p class="text-3xl font-bold text-slate-900">12</p>
+                    </div>
+                    <div class="bg-white px-6 py-8 rounded-2xl shadow-sm border-l-4 border-emerald-500 relative overflow-hidden">
+                        <p class="text-xs text-slate-500 font-medium mb-2 uppercase">Conversiones</p>
+                        <p class="text-3xl font-bold text-slate-900">+35%</p>
+                    </div>
+                    <div class="bg-white px-6 py-8 rounded-2xl shadow-sm border-l-4 border-amber-500 relative overflow-hidden">
+                        <p class="text-xs text-slate-500 font-medium mb-2 uppercase">Clientes Segmentados</p>
+                        <p class="text-3xl font-bold text-slate-900">1,240</p>
+                    </div>
+                    <div class="bg-white px-6 py-8 rounded-2xl shadow-sm border-l-4 border-red-500 relative overflow-hidden">
+                        <p class="text-xs text-slate-500 font-medium mb-2 uppercase">ROI Promedio</p>
+                        <p class="text-3xl font-bold text-slate-900">3.5x</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección: Características (Segmentación Inteligente) -->
+            <div class="mb-16">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl font-bold text-slate-900">Segmentación Inteligente</h2>
+                    <p class="text-slate-500 text-sm mt-1">Clasificación automática de clientes mediante IA.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100/50 hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center mb-6 text-indigo-600">
+                            <i data-lucide="user" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Análisis de Usuarios</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Identifica patrones de comportamiento y preferencias de los clientes con alta precisión.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100/50 hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center mb-6 text-indigo-600">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Machine Learning</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Optimización automática basada en datos históricos y métricas evaluadas en tiempo real.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100/50 hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center mb-6 text-indigo-600">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Publicidad Eficiente</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Mejora la precisión de campañas digitales, reduce costos innecesarios y aumenta conversiones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección: Tabla de Reportes -->
+            <div class="mb-10">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl font-bold text-slate-900">Reportes Automáticos</h2>
+                    <p class="text-slate-500 text-sm mt-1">Generación rápida de reportes publicitarios.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <!-- Barra superior estilo tabla de búsqueda -->
+                    <div class="p-6 bg-slate-50/50 border-b border-slate-200 flex justify-center">
+                        <div class="w-full max-w-2xl bg-white h-12 rounded-full border border-slate-200 shadow-inner"></div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[700px]">
+                            <thead>
+                                <tr class="bg-indigo-600 text-white">
+                                    <th class="py-4 px-6 font-semibold text-sm">Campaña</th>
+                                    <th class="py-4 px-6 font-semibold text-sm">Alcance</th>
+                                    <th class="py-4 px-6 font-semibold text-sm">Clics</th>
+                                    <th class="py-4 px-6 font-semibold text-sm">Conversiones</th>
+                                    <th class="py-4 px-6 font-semibold text-sm">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50 transition-colors group">
+                                    <td class="py-5 px-6 text-sm text-slate-700 font-medium">Campaña Verano</td>
+                                    <td class="py-5 px-6 text-sm text-slate-500">25,000</td>
+                                    <td class="py-5 px-6 text-sm text-slate-500">4,200</td>
+                                    <td class="py-5 px-6 text-sm text-slate-500">320</td>
+                                    <td class="py-5 px-6 text-sm font-semibold text-emerald-600">Activa</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors group">
+                                    <td class="py-5 px-6 text-sm text-slate-700 font-medium">Promo Redes</td>
+                                    <td class="py-5 px-6 text-sm text-slate-500">18,000</td>
+                                    <td class="py-5 px-6 text-sm text-slate-500">3,150</td>
+                                    <td class="py-5 px-6 text-sm text-slate-500">210</td>
+                                    <td class="py-5 px-6 text-sm font-semibold text-amber-500">Optimizar</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors group">
+                                    <td class="py-5 px-6 text-sm text-slate-700 font-medium">Campaña Branding</td>
+                                    <td class="py-5 px-6 text-sm text-slate-500">30,500</td>
+                                    <td class="py-5 px-6 text-sm text-slate-500">5,020</td>
+                                    <td class="py-5 px-6 text-sm text-slate-500">410</td>
+                                    <td class="py-5 px-6 text-sm font-semibold text-emerald-600">Activa</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal Nueva Campaña -->
+    <div id="campaignModal" class="fixed inset-0 z-50 hidden">
+        <!-- Overlay oscuro -->
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity opacity-0" id="modalOverlay" onclick="closeModal()"></div>
+        
+        <!-- Contenedor del Modal -->
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
+            <div class="relative bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:max-w-lg w-full scale-95 opacity-0" id="modalContent">
+                
+                <!-- Encabezado Modal -->
+                <div class="bg-white px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-slate-900" id="modal-title">Crear Nueva Campaña</h3>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-slate-500 transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Cuerpo Modal (Formulario) -->
+                <div class="px-6 py-6" id="modalFormContainer">
+                    <form id="newCampaignForm" class="space-y-5" onsubmit="handleCreateCampaign(event)">
+                        <div>
+                            <label for="campaignName" class="block text-sm font-medium text-slate-700 mb-1">Nombre de la Campaña</label>
+                            <input type="text" id="campaignName" required class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all" placeholder="Ej. Promo Verano 2026">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="platform" class="block text-sm font-medium text-slate-700 mb-1">Plataforma</label>
+                                <select id="platform" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all appearance-none bg-white">
+                                    <option>Google Ads</option>
+                                    <option>Facebook Ads</option>
+                                    <option>Instagram Ads</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="budget" class="block text-sm font-medium text-slate-700 mb-1">Presupuesto ($)</label>
+                                <input type="number" id="budget" required min="1" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all" placeholder="500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="audience" class="block text-sm font-medium text-slate-700 mb-1">Audiencia Objetivo (Segmentación de IA)</label>
+                            <select id="audience" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-indigo-600 focus:border-transparent outline-none transition-all appearance-none bg-white">
+                                <option>Jóvenes 18-25 (Tecnología)</option>
+                                <option>Adultos 26-35 (Compras Online)</option>
+                                <option>Empresas PYME (B2B)</option>
+                                <option>Automático (Recomendado)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Botones Modal -->
+                        <div class="pt-4 flex justify-end gap-3">
+                            <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                                Cancelar
+                            </button>
+                            <button type="submit" id="submitBtn" class="px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition-all flex items-center gap-2 min-w-[140px] justify-center">
+                                <span id="submitText">Crear Campaña</span>
+                                <i data-lucide="loader-2" id="submitLoading" class="w-4 h-4 animate-spin hidden"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Estado de Éxito (Oculto inicialmente) -->
+                <div id="successState" class="hidden px-6 py-12 text-center flex-col items-center justify-center">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4 mx-auto text-emerald-600">
+                        <i data-lucide="check-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">¡Campaña Creada!</h3>
+                    <p class="text-slate-500 text-sm mb-6">La campaña ha sido configurada y está lista para ser activada por la IA.</p>
+                    <button onclick="closeModal()" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
+                        Volver al Dashboard
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Inicializar Iconos Lucide y Lógica del Modal -->
+    <script>
+        lucide.createIcons();
+
+        // Elementos del Modal
+        const modal = document.getElementById('campaignModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContent = document.getElementById('modalContent');
+        const formContainer = document.getElementById('modalFormContainer');
+        const successState = document.getElementById('successState');
+        const form = document.getElementById('newCampaignForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const submitLoading = document.getElementById('submitLoading');
+
+        function openModal() {
+            // Resetear estado
+            form.reset();
+            formContainer.classList.remove('hidden');
+            successState.classList.add('hidden');
+            successState.classList.remove('flex');
+            
+            // Mostrar modal
+            modal.classList.remove('hidden');
+            
+            // Animación de entrada (pequeño retraso para que CSS capte el cambio)
+            setTimeout(() => {
+                modalOverlay.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            // Animación de salida
+            modalOverlay.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            // Ocultar modal después de la animación (coincide con duration-300 usualmente, aquí usamos un aprox)
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                // Resetear el botón de submit por si se cerró a mitad de carga
+                submitText.textContent = 'Crear Campaña';
+                submitLoading.classList.add('hidden');
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }, 200);
+        }
+
+        function handleCreateCampaign(e) {
+            e.preventDefault(); // Evitar envío real del formulario
+
+            // Cambiar estado del botón a "Cargando"
+            submitText.textContent = 'Procesando...';
+            submitLoading.classList.remove('hidden');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // Simular petición al servidor (2 segundos)
+            setTimeout(() => {
+                // Ocultar formulario y mostrar éxito
+                formContainer.classList.add('hidden');
+                successState.classList.remove('hidden');
+                successState.classList.add('flex');
+                
+                // Re-inicializar iconos porque el estado de éxito estaba oculto
+                lucide.createIcons();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
